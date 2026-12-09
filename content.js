@@ -345,17 +345,17 @@ window.LOVE_CONTENT = {
       }
   ],
   memories: [
-    { image: "assets/photos/foto-01.jpg" },
-    { image: "assets/photos/foto-02.jpg" },
-    { image: "assets/photos/foto-03.jpg" },
-    { image: "assets/photos/foto-04.jpg" },
-    { image: "assets/photos/foto-05.jpg" },
-    { image: "assets/photos/foto-06.jpg" },
-    { image: "assets/photos/foto-07.jpg" },
-    { image: "assets/photos/foto-08.jpg" },
-    { image: "assets/photos/foto-09.jpg" },
-    { image: "assets/photos/foto-10.jpg" },
-    { image: "assets/photos/foto-11.jpg" }
+    { image: "./foto-01.jpg" },
+    { image: "./foto-02.jpg" },
+    { image: "./foto-03.jpg" },
+    { image: "./foto-04.jpg" },
+    { image: "./foto-05.jpg" },
+    { image: "./foto-06.jpg" },
+    { image: "./foto-07.jpg" },
+    { image: "./foto-08.jpg" },
+    { image: "./foto-09.jpg" },
+    { image: "./foto-10.jpg" },
+    { image: "./foto-11.jpg" }
   ],
   bucketList: [
     {
