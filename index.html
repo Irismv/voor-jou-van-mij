@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f2ed" />
+    <meta name="description" content="Een klein plekje vol lieve briefjes, herinneringen en dingen om samen te doen." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Voor jou, van mij</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#vandaag" aria-label="Naar vandaag">
+          <span class="brand-mark">♡</span>
+          <span>van mij, voor jou</span>
+        </a>
+      </header>
+
+      <main>
+        <section class="view active" id="view-vandaag" aria-labelledby="page-title">
+          <div class="welcome">
+            <p class="eyebrow" id="today-label">VANDAAG</p>
+            <h1 id="page-title">Hey schat <span class="rose">&lt;3</span></h1>
+            <p class="welcome-copy">Ik heb iets voor je.</p>
+          </div>
+
+          <button class="envelope-card" id="envelope-button" type="button" aria-label="Open een willekeurig briefje">
+            <span class="envelope-hint" id="envelope-hint">ER LIGT IETS VOOR JE KLAAR</span>
+            <span class="envelope-art" aria-hidden="true">
+              <span class="letter-peek"><span class="letter-heart">♡</span></span>
+              <span class="envelope-back"></span>
+              <span class="envelope-front"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-seal">♡</span>
+            </span>
+            <span class="envelope-caption" id="envelope-caption">Tik om een willekeurig briefje te openen</span>
+          </button>
+
+          <article class="letter-card" id="letter-card" aria-live="polite" hidden>
+            <div class="letter-topline"><span id="letter-date"></span><span class="tiny-heart">♡</span></div>
+            <p class="letter-kind" id="letter-kind">EEN BRIEFJE VAN MIJ</p>
+            <h2 class="letter-title" id="letter-title" hidden></h2>
+            <p class="letter-message" id="letter-message"></p>
+            <p class="letter-source" id="letter-source" hidden></p>
+            <div class="signature" id="signature">Liefs, <span class="signature-name">Iris</span> <span class="signature-heart">♡</span></div>
+            <p class="letter-footnote">Dit briefje is van jou. Je kunt het later altijd opnieuw lezen.</p>
+          </article>
+
+          <button class="reasons-card" type="button" data-go="redenen">
+            <span class="reasons-heart" aria-hidden="true">♡</span>
+            <span class="reasons-copy"><strong>100 redenen waarom ik van jou hou</strong><small>Een lijstje speciaal voor jou, van mij</small></span>
+            <span class="banner-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="letters-banner" type="button" data-go="voorjou">
+            <span class="letters-icon" aria-hidden="true">♡</span>
+            <span><strong>Brieven om te bewaren</strong><small>Twee momenten die ik altijd bij me draag</small></span>
+            <span class="banner-arrow" aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section class="view" id="view-redenen" aria-labelledby="reasons-title">
+          <button class="back-link" type="button" data-go="vandaag">← Terug naar vandaag</button>
+          <div class="section-heading reasons-heading"><p class="eyebrow">100 KLEINE DINGEN, ALLEMAAL WAAR</p><h1 id="reasons-title">Waarom ik van jou hou<span class="rose">.</span></h1><p>Een lijstje dat ik speciaal voor jou heb gemaakt.</p></div>
+          <div class="reason-progress"><span id="reasons-count">0 van de 100 redenen</span><div class="progress-track"><span id="reasons-progress"></span></div></div>
+          <ol class="reasons-list" id="reasons-list"></ol>
+          <p class="reasons-note">En eigenlijk zijn het er nog veel meer. ♡</p>
+        </section>
+
+        <section class="view" id="view-voorjou" aria-labelledby="letters-title">
+          <div class="section-heading"><p class="eyebrow">TWEE MOMENTEN DIE IK NOOIT VERGEET</p><h1 id="letters-title">Brieven om te bewaren<span class="rose">.</span></h1><p>Twee herinneringen die voor altijd een plekje bij mij hebben.</p></div>
+          <div class="kept-letters" id="kept-letters"></div>
+        </section>
+
+        <section class="view" id="view-ons" aria-labelledby="us-title">
+          <div class="section-heading"><p class="eyebrow">ONZE HERINNERINGEN</p><h1 id="us-title">Onze herinneringen<span class="rose">.</span></h1></div>
+          <div class="memory-grid" id="memory-grid"></div>
+          <article class="music-feature soundtrack-list"><div class="section-row"><div><p class="eyebrow">LIEDJES DIE MIJ AAN JOU DOEN DENKEN</p><h2>Voor jou om te luisteren</h2></div></div><div id="song-list"></div></article>
+        </section>
+
+        <section class="view" id="view-samen" aria-labelledby="bucket-title">
+          <div class="section-heading"><p class="eyebrow">NOG TE BELEVEN</p><h1 id="bucket-title">Samen nog doen<span class="rose">.</span></h1><p>Een lijstje met dingen om samen van te maken.</p></div>
+          <div class="bucket-progress"><div class="bucket-progress-copy"><span id="bucket-count">0 van 0 samen gedaan</span><span class="bucket-heart">♡</span></div><div class="progress-track"><span id="bucket-progress-fill"></span></div></div>
+          <div class="bucket-list" id="bucket-list"></div>
+          <form class="bucket-add-form" id="bucket-add-form"><label for="bucket-new-idea">Nog een idee?</label><div class="bucket-add-row"><input id="bucket-new-idea" name="idea" type="text" maxlength="90" placeholder="Iets wat we samen willen doen…" autocomplete="off" required><button type="submit" aria-label="Idee toevoegen">＋</button></div></form>
+        </section>
+
+        <section class="view" id="view-coupons" aria-labelledby="coupon-page-title">
+          <div class="section-heading"><p class="eyebrow">IN TE WISSELEN BIJ MIJ</p><h1 id="coupon-page-title">Kleine verwennerij<span class="rose">.</span></h1><p>Kies er eentje uit wanneer je wilt. Ik zorg voor de rest.</p></div>
+          <div class="coupon-list" id="coupon-list"></div>
+          <p class="coupon-smallprint">Geen haast en geen einddatum. Deze zijn speciaal voor jou.</p>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Hoofdnavigatie">
+        <button class="nav-item active" type="button" data-view="vandaag"><span class="nav-icon">⌂</span><span>Vandaag</span></button>
+        <button class="nav-item" type="button" data-view="voorjou"><span class="nav-icon">♡</span><span>Brieven</span></button>
+        <button class="nav-item" type="button" data-view="ons"><span class="nav-icon">✿</span><span>Ons</span></button>
+        <button class="nav-item" type="button" data-view="samen"><span class="nav-icon">✧</span><span>Samen</span></button>
+        <button class="nav-item" type="button" data-view="coupons"><span class="nav-icon">✉</span><span>Coupons</span></button>
+      </nav>
+    </div>
+
+    <dialog class="coupon-dialog" id="coupon-dialog">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Sluiten">×</button>
+      <span class="dialog-flower">✿</span>
+      <p class="eyebrow">EEN COUPON VOOR JOU</p>
+      <h2 id="dialog-coupon-title"></h2>
+      <p id="dialog-coupon-description"></p>
+      <button class="primary-button" id="coupon-done" type="button">Deze wil ik bewaren ♡</button>
+    </dialog>
+    <dialog class="photo-dialog" id="photo-dialog" aria-label="Foto van jullie">
+      <button class="dialog-close" id="photo-close" type="button" aria-label="Sluiten">×</button>
+      <img id="large-photo" alt="Herinnering van jullie samen">
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
